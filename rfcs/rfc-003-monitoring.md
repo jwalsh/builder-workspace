@@ -47,7 +47,7 @@ task_counter = Counter('project_manager_tasks_total', 'Total number of tasks pro
 processing_time = Gauge('project_manager_processing_time_seconds', 'Time taken to process a task')
 
 def main():
-    start_http_server(8000)  # Start metrics server
+    start_http_server(8000, addr='127.0.0.1')  # Start metrics server, localhost only
     # ... rest of the main function
 ```
 
