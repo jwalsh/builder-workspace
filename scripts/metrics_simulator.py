@@ -293,15 +293,16 @@ class MetricsSimulator:
 
         self.time += 10.0
 
-def run_simulator(duration_minutes: int, port: int) -> None:
+def run_simulator(duration_minutes: int, port: int, host: str = "127.0.0.1") -> None:
     """
     Run the metrics simulator for a specified duration.
 
     Args:
         duration_minutes (int): Duration to run the simulator in minutes.
         port (int): Port number to start the HTTP server on.
+        host (str): Address to bind; prometheus_client defaults to 0.0.0.0.
     """
-    start_http_server(port)
+    start_http_server(port, addr=host)
     print(f"Metrics server started on port {port}")
 
     simulator = MetricsSimulator()
@@ -349,7 +350,8 @@ def run_simulator(duration_minutes: int, port: int) -> None:
     "--duration", default=60, help="Duration to run the simulator (in minutes)"
 )
 @click.option("--port", default=9180, help="Port for the metrics server")
-def main(duration: int, port: int) -> None:
+@click.option("--host", default="127.0.0.1", help="Address for the metrics server")
+def main(duration: int, port: int, host: str) -> None:
     """
     Main entry point for the metrics simulator.
 
@@ -358,9 +360,10 @@ def main(duration: int, port: int) -> None:
     Args:
         duration (int): Duration to run the simulator in minutes.
         port (int): Port number to start the HTTP server on.
+        host (str): Address to bind.
     """
-    click.echo(f"Starting metrics simulator for {duration} minutes on port {port}")
-    run_simulator(duration, port)
+    click.echo(f"Starting metrics simulator for {duration} minutes on {host}:{port}")
+    run_simulator(duration, port, host)
     click.echo("Metrics simulation completed")
 
 

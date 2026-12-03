@@ -241,4 +241,10 @@ def api_tree(tree_id):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)), debug=True)
+    # Localhost unless SKILL_TREE_HOST says otherwise (not HOST: zsh sets that).
+    # Flask's debugger runs code from the browser, so it is opt-in.
+    app.run(
+        host=os.environ.get("SKILL_TREE_HOST", "127.0.0.1"),
+        port=int(os.environ.get("PORT", 8080)),
+        debug=os.environ.get("FLASK_DEBUG") == "1",
+    )
